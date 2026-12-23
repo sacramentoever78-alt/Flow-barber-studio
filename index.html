@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FLOW BARBER STUDIO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:35px 15px;background:#191919;border-bottom:2px solid #c69b50}
+h1{font-size:32px;letter-spacing:4px;color:#d7ad65;margin:5px}
+header p{color:#ddd}
+main{max-width:480px;margin:25px auto;padding:20px}
+.card{background:#202020;border:1px solid #444;border-radius:14px;padding:22px;margin-bottom:20px}
+h2{color:#d7ad65}
+input{width:100%;padding:14px;margin:8px 0;border-radius:8px;border:1px solid #777;font-size:16px}
+button{width:100%;padding:14px;background:#c69b50;color:#111;border:0;border-radius:8px;font-size:16px;font-weight:bold;margin-top:10px}
+.stamps{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:20px 0}
+.stamp{border:2px solid #c69b50;border-radius:50%;height:48px;display:grid;place-items:center;color:#d7ad65;font-weight:bold}
+small{color:#bbb}
+footer{text-align:center;color:#aaa;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>FLOW</h1>
+<p>BARBER STUDIO</p>
+</header>
+<main>
+<div class="card">
+<h2>Bienvenido</h2>
+<p>Tu estilo, nuestra pasión.</p>
+<p>Registra tus cortes y gana recompensas.</p>
+</div>
+<div class="card">
+<h2>Tarjeta de fidelidad</h2>
+<p>10 cortes = 1 corte GRATIS</p>
+<input id="nombre" placeholder="Nombre del cliente">
+<input id="telefono" type="tel" placeholder="Número de teléfono">
+<button onclick="consultar()">Consultar mis cortes</button>
+<div id="resultado"></div>
+</div>
+<div class="card">
+<h2>Panel del barbero</h2>
+<input id="admin" type="tel" placeholder="Teléfono del administrador">
+<input id="cliente" placeholder="Nombre del cliente">
+<button onclick="sumar()">Registrar un corte</button>
+<p id="mensaje"></p>
+</div>
+</main>
+<footer>© FLOW BARBER STUDIO</footer>
+<script>
+function clave(){return 'flow_'+document.getElementById('telefono').value}
+function consultar(){
+let t=document.getElementById('telefono').value;
+if(!t){alert('Escribe tu teléfono');return}
+let n=Number(localStorage.getItem('flow_'+t)||0);
+mostrar(n);
+}
+function mostrar(n){
+let s='<div class="stamps">';
+for(let i=1;i<=10;i++)s+='<div class="stamp">'+(i<=n?'✓':i)+'</div>';
+s+='</div>';
+document.getElementById('resultado').innerHTML=s+'<p>'+n+' de 10 cortes registrados.</p>'+(n>=10?'<h2>¡Tienes un corte GRATIS!</h2>':'<p>Te faltan '+(10-n)+' cortes para tu recompensa.</p>');
+}
+function sumar(){
+let tel=document.getElementById('admin').value;
+let cliente=document.getElementById('cliente').value;
+if(!tel||!cliente){alert('Completa los datos');return}
+let n=Number(localStorage.getItem('flow_admin_'+cliente)||0)+1;
+if(n>10)n=1;
+localStorage.setItem('flow_admin_'+cliente,n);
+document.getElementById('mensaje').textContent='Corte registrado. Total: '+n;
+}
+</script>
+</body>
+</html>
